@@ -18,7 +18,16 @@ cd caparana-docker
 
 cp .env.example .env     # completar con valores reales
 
-docker compose up --build
+# Construir las imágenes y levantar los servicios en segundo plano (El parámetro -d permite ejecutar los contenedores en segundo plano. Su uso es opcional)
+docker compose up --build -d
+
+## Ver los logs de los servicios en tiempo real
+
+docker compose logs -f 
+
+# Detener los contenedores
+
+docker compose down
 ```
 # URLS
 - Front: http://localhost:4200
@@ -28,3 +37,5 @@ docker compose up --build
 # NOTA
 
 La base de datos arranca vacía. Los datos se cargan desde la app o importando un dump SQL.
+
+El proyecto utiliza un volúmen persistente para PostgreSQL, por lo que los datos se conservan al detener los contenedores mediante docker compose down.
